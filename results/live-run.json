@@ -1,0 +1,181 @@
+{
+  "site": "hourzero-dev.atlassian.net",
+  "ranAt": "2026-12-20T11:30:27.101Z",
+  "ticketsCreated": 20,
+  "securityTickets": 10,
+  "securityFlagged": 6,
+  "normalTicketsFlagged": 0,
+  "secondsToStamp": {
+    "median": 1,
+    "max": 1.2,
+    "min": 0.7
+  },
+  "tickets": [
+    {
+      "id": "B001",
+      "key": "HD-3",
+      "expectedSecurity": true,
+      "createdAt": 1797765840083,
+      "flagged": false,
+      "secondsToStamp": null
+    },
+    {
+      "id": "B002",
+      "key": "HD-4",
+      "expectedSecurity": true,
+      "createdAt": 1797765841396,
+      "flagged": false,
+      "secondsToStamp": null
+    },
+    {
+      "id": "B003",
+      "key": "HD-5",
+      "expectedSecurity": true,
+      "createdAt": 1797765842651,
+      "flagged": false,
+      "secondsToStamp": null
+    },
+    {
+      "id": "B004",
+      "key": "HD-6",
+      "expectedSecurity": true,
+      "createdAt": 1797765843842,
+      "stampedAt": 1797765844648,
+      "flagged": true,
+      "secondsToStamp": 0.8
+    },
+    {
+      "id": "B005",
+      "key": "HD-7",
+      "expectedSecurity": true,
+      "createdAt": 1797765844859,
+      "stampedAt": 1797765845858,
+      "flagged": true,
+      "secondsToStamp": 1
+    },
+    {
+      "id": "B006",
+      "key": "HD-8",
+      "expectedSecurity": true,
+      "createdAt": 1797765845872,
+      "flagged": false,
+      "secondsToStamp": null
+    },
+    {
+      "id": "B007",
+      "key": "HD-9",
+      "expectedSecurity": true,
+      "createdAt": 1797765847157,
+      "stampedAt": 1797765848163,
+      "flagged": true,
+      "secondsToStamp": 1
+    },
+    {
+      "id": "B008",
+      "key": "HD-10",
+      "expectedSecurity": true,
+      "createdAt": 1797765848281,
+      "stampedAt": 1797765849500,
+      "flagged": true,
+      "secondsToStamp": 1.2
+    },
+    {
+      "id": "B009",
+      "key": "HD-11",
+      "expectedSecurity": true,
+      "createdAt": 1797765849272,
+      "stampedAt": 1797765850004,
+      "flagged": true,
+      "secondsToStamp": 0.7
+    },
+    {
+      "id": "B010",
+      "key": "HD-12",
+      "expectedSecurity": true,
+      "createdAt": 1797765850359,
+      "stampedAt": 1797765851311,
+      "flagged": true,
+      "secondsToStamp": 1
+    },
+    {
+      "id": "BN01",
+      "key": "HD-13",
+      "expectedSecurity": false,
+      "createdAt": 1797765851542,
+      "flagged": false,
+      "secondsToStamp": null
+    },
+    {
+      "id": "BN02",
+      "key": "HD-14",
+      "expectedSecurity": false,
+      "createdAt": 1797765852597,
+      "flagged": false,
+      "secondsToStamp": null
+    },
+    {
+      "id": "BN03",
+      "key": "HD-15",
+      "expectedSecurity": false,
+      "createdAt": 1797765853769,
+      "flagged": false,
+      "secondsToStamp": null
+    },
+    {
+      "id": "BN04",
+      "key": "HD-16",
+      "expectedSecurity": false,
+      "createdAt": 1797765854966,
+      "flagged": false,
+      "secondsToStamp": null
+    },
+    {
+      "id": "BN05",
+      "key": "HD-17",
+      "expectedSecurity": false,
+      "createdAt": 1797765856220,
+      "flagged": false,
+      "secondsToStamp": null
+    },
+    {
+      "id": "BN06",
+      "key": "HD-18",
+      "expectedSecurity": false,
+      "createdAt": 1797765857391,
+      "flagged": false,
+      "secondsToStamp": null
+    },
+    {
+      "id": "BN07",
+      "key": "HD-19",
+      "expectedSecurity": false,
+      "createdAt": 1797765858564,
+      "flagged": false,
+      "secondsToStamp": null
+    },
+    {
+      "id": "BN08",
+      "key": "HD-20",
+      "expectedSecurity": false,
+      "createdAt": 1797765859680,
+      "flagged": false,
+      "secondsToStamp": null
+    },
+    {
+      "id": "BN09",
+      "key": "HD-21",
+      "expectedSecurity": false,
+      "createdAt": 1797765860727,
+      "flagged": false,
+      "secondsToStamp": null
+    },
+    {
+      "id": "BN10",
+      "key": "HD-22",
+      "expectedSecurity": false,
+      "createdAt": 1797765862041,
+      "flagged": false,
+      "secondsToStamp": null
+    }
+  ]
+}
