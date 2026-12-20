@@ -1,0 +1,806 @@
+{
+  "file": "dataset/tickets.json",
+  "node": "v22.23.5",
+  "results": [
+    {
+      "detector": "v1 keyword baseline",
+      "tickets": 150,
+      "detection": {
+        "tp": 42,
+        "fp": 26,
+        "fn": 33,
+        "tn": 49,
+        "precision": 0.618,
+        "recall": 0.56,
+        "f1": 0.587
+      },
+      "falseAlarmsOnNormalTickets": "26/75 (34.7%)",
+      "falseAlarmsOnHardNegatives": "18/25 (72.0%)",
+      "typeAccuracyOnDetected": "25/42 (59.5%)",
+      "personalDataExplicit": {
+        "tp": 7,
+        "fp": 2,
+        "fn": 13,
+        "precision": 0.778,
+        "recall": 0.35
+      },
+      "clockDecision": {
+        "tp": 33,
+        "fp": 35,
+        "fn": 29,
+        "falseClockStartsOnNormalTickets": "26/75",
+        "falseClockStartsOnHardNegatives": "18/25"
+      },
+      "latencyMs": {
+        "median": 0.006,
+        "p95": 0.036,
+        "max": 1.102
+      },
+      "errors": [
+        {
+          "id": "A006",
+          "expected": "phishing",
+          "got": "not security",
+          "text": "someone called me claiming to be from IT and asked me to read out the code that came to my phone. i gave it to him before i realised. was that you guys?"
+        },
+        {
+          "id": "A011",
+          "expected": "phishing",
+          "got": "not security",
+          "text": "WhatsApp message from a number using the CEO's photo asking me to urgently pay a supplier and keep it confidential."
+        },
+        {
+          "id": "A017",
+          "expected": "account_takeover",
+          "got": "not security",
+          "text": "My phone keeps getting Microsoft Authenticator approval requests over and over, I did not try to log in. I denied them all."
+        },
+        {
+          "id": "A018",
+          "expected": "account_takeover",
+          "got": "phishing",
+          "text": "Colleagues are replying to emails I never sent - something about an overdue invoice with a link. My sent folder has dozens of them."
+        },
+        {
+          "id": "A019",
+          "expected": "account_takeover",
+          "got": "phishing",
+          "text": "Can't log in this morning, it says password incorrect. I didn't change it. My recovery email was also changed to some address I don't know."
+        },
+        {
+          "id": "A020",
+          "expected": "account_takeover",
+          "got": "not security",
+          "text": "Found a rule in my Outlook that forwards everything with 'invoice' or 'payment' to an external address. I never created it."
+        },
+        {
+          "id": "A022",
+          "expected": "account_takeover",
+          "got": "phishing",
+          "text": "Our shared payroll mailbox sent out a message to all staff with a link I don't recognise. Nobody on the team sent it. That mailbox has everyone's payslips in it."
+        },
+        {
+          "id": "A023",
+          "expected": "account_takeover",
+          "got": "not security",
+          "text": "My Slack shows I'm logged in from somewhere in Romania. I'm in Abuja."
+        },
+        {
+          "id": "A025",
+          "expected": "account_takeover",
+          "got": "phishing",
+          "text": "Got an email saying my password was reset successfully. I did not request any reset."
+        },
+        {
+          "id": "A026",
+          "expected": "account_takeover",
+          "got": "not security",
+          "text": "The CRM audit log shows my user exported contacts at 2am on Saturday. That wasn't me, I don't work weekends."
+        },
+        {
+          "id": "A029",
+          "expected": "account_takeover",
+          "got": "not security",
+          "text": "I keep getting SMS codes for the VPN even though I'm not logging in. Started an hour ago."
+        },
+        {
+          "id": "A030",
+          "expected": "account_takeover",
+          "got": "phishing",
+          "text": "My LinkedIn and work email were both hijacked last night, contacts are getting messages asking for money."
+        },
+        {
+          "id": "A031",
+          "expected": "malware",
+          "got": "account_takeover",
+          "text": "All my files on the shared drive now end in .locked and there's a README telling us to pay in bitcoin. HELP"
+        },
+        {
+          "id": "A032",
+          "expected": "malware",
+          "got": "not security",
+          "text": "Windows Defender popped up saying threat found and quarantined something called Trojan:Win32. Is my laptop ok?"
+        },
+        {
+          "id": "A033",
+          "expected": "malware",
+          "got": "not security",
+          "text": "I found a USB stick in the car park with 'Salaries 2026' on it and plugged it in to see whose it was. Nothing happened but now I'm thinking I shouldn't have."
+        },
+        {
+          "id": "A034",
+          "expected": "malware",
+          "got": "phishing",
+          "text": "Opened a Word attachment from a supplier, it asked me to enable content so I did. Now the PC is very slow and fans are loud."
+        },
+        {
+          "id": "A035",
+          "expected": "malware",
+          "got": "not security",
+          "text": "My mouse is moving by itself and opening folders. I'm not touching it. Laptop is on the network right now."
+        },
+        {
+          "id": "A036",
+          "expected": "malware",
+          "got": "not security",
+          "text": "Browser keeps redirecting to a betting site and my homepage changed to some search engine I never installed."
+        },
+        {
+          "id": "A037",
+          "expected": "malware",
+          "got": "not security",
+          "text": "I downloaded a free version of Adobe from a website because ours expired. Since then, lots of pop ups and a new toolbar."
+        },
+        {
+          "id": "A038",
+          "expected": "malware",
+          "got": "account_takeover",
+          "text": "Antivirus alert: 'ransomware behaviour blocked' on the accounts server. Don't know what it means."
+        },
+        {
+          "id": "A040",
+          "expected": "malware",
+          "got": "not security",
+          "text": "Can't open any of the patient records on the clinic PC, they show as encrypted and there's a note demanding payment."
+        },
+        {
+          "id": "A041",
+          "expected": "malware",
+          "got": "account_takeover",
+          "text": "A colleague sent me an exe 'to fix the printer' over Teams, I ran it. Now Teams says his account was compromised."
+        },
+        {
+          "id": "A042",
+          "expected": "malware",
+          "got": "not security",
+          "text": "There's a new icon on my desktop called RemoteHelper that I didn't install and it opens a window with a code."
+        },
+        {
+          "id": "A043",
+          "expected": "malware",
+          "got": "not security",
+          "text": "Laptop showing a full screen warning 'Your PC is infected, call Microsoft at this number'. Can't close it."
+        },
+        {
+          "id": "A044",
+          "expected": "malware",
+          "got": "not security",
+          "text": "My Chrome has an extension 'PDF Helper Pro' I never added and it can read all websites."
+        },
+        {
+          "id": "A045",
+          "expected": "malware",
+          "got": "not security",
+          "text": "Files on my desktop got renamed with random letters and won't open. Happened after lunch."
+        },
+        {
+          "id": "A046",
+          "expected": "data_leak",
+          "got": "account_takeover",
+          "text": "I accidentally sent the staff salary spreadsheet to an external supplier instead of our accountant. Both are called Tunde. Can we recall it?"
+        },
+        {
+          "id": "A047",
+          "expected": "data_leak",
+          "got": "phishing",
+          "text": "Our Google Drive folder with customer KYC documents was shared as 'anyone with the link' and the link was posted in a public WhatsApp group."
+        },
+        {
+          "id": "A048",
+          "expected": "data_leak",
+          "got": "phishing",
+          "text": "Marketing sent a newsletter with all recipients in CC instead of BCC. About 400 customer email addresses are visible to everyone."
+        },
+        {
+          "id": "A049",
+          "expected": "data_leak",
+          "got": "not security",
+          "text": "I pasted a client contract with their bank details into ChatGPT to summarise it. Is that a problem?"
+        },
+        {
+          "id": "A050",
+          "expected": "data_leak",
+          "got": "not security",
+          "text": "An intern forwarded the full applicant CVs folder to his personal gmail to 'work from home'."
+        },
+        {
+          "id": "A051",
+          "expected": "data_leak",
+          "got": "not security",
+          "text": "Left a printed list of patients and their diagnoses on the bus this morning."
+        },
+        {
+          "id": "A052",
+          "expected": "data_leak",
+          "got": "account_takeover",
+          "text": "A customer called to say she can see another customer's account details when she logs into our portal."
+        },
+        {
+          "id": "A053",
+          "expected": "data_leak",
+          "got": "account_takeover",
+          "text": "Developer pushed a config file to a public GitHub repo with the production database password in it. Repo has been public for 2 days."
+        },
+        {
+          "id": "A054",
+          "expected": "data_leak",
+          "got": "not security",
+          "text": "I replied all to a thread with the HR investigation notes attached by mistake. It went to the whole branch."
+        },
+        {
+          "id": "A055",
+          "expected": "data_leak",
+          "got": "not security",
+          "text": "Someone from sales has been accessing the finance folder which they're not supposed to have, I can see their name in the access log."
+        },
+        {
+          "id": "A056",
+          "expected": "data_leak",
+          "got": "not security",
+          "text": "We sent a letter meant for one customer to a different customer. It had her loan balance and home address."
+        },
+        {
+          "id": "A057",
+          "expected": "data_leak",
+          "got": "not security",
+          "text": "Leaving employee downloaded the entire customer database to a USB drive on his last day."
+        },
+        {
+          "id": "A058",
+          "expected": "data_leak",
+          "got": "phishing",
+          "text": "Our S3 bucket with invoice PDFs was set to public read. A researcher emailed us about it."
+        },
+        {
+          "id": "A060",
+          "expected": "data_leak",
+          "got": "phishing",
+          "text": "Sent the board pack to the wrong email address, a lookalike of our chairman's. No idea who owns it."
+        },
+        {
+          "id": "A062",
+          "expected": "lost_device",
+          "got": "phishing",
+          "text": "I can't find my company phone. Last had it in an Uber on Friday night. It has my email and WhatsApp groups with customers."
+        },
+        {
+          "id": "A064",
+          "expected": "lost_device",
+          "got": "not security",
+          "text": "Phone snatched at the bus stop. It was my work phone, Outlook and Teams were logged in."
+        },
+        {
+          "id": "A065",
+          "expected": "lost_device",
+          "got": "not security",
+          "text": "Left my iPad at the airport lounge in Accra. It has the field survey app with respondents' details."
+        },
+        {
+          "id": "A066",
+          "expected": "lost_device",
+          "got": "not security",
+          "text": "Our office was broken into overnight and two laptops from the HR room are gone."
+        },
+        {
+          "id": "A067",
+          "expected": "lost_device",
+          "got": "not security",
+          "text": "Misplaced my laptop bag somewhere between the hotel and the conference centre."
+        },
+        {
+          "id": "A070",
+          "expected": "lost_device",
+          "got": "not security",
+          "text": "Courier says the box with the 3 returned laptops never arrived at the warehouse."
+        },
+        {
+          "id": "A071",
+          "expected": "lost_device",
+          "got": "not security",
+          "text": "Can't find the MacBook I use for payroll. Checked home and office."
+        },
+        {
+          "id": "A072",
+          "expected": "lost_device",
+          "got": "not security",
+          "text": "Robbed at gunpoint on the way home, they took my phone and laptop. I'm ok but the laptop has client files."
+        },
+        {
+          "id": "A073",
+          "expected": "lost_device",
+          "got": "not security",
+          "text": "I left my work phone in a taxi in London. Taxi company hasn't found it yet."
+        },
+        {
+          "id": "A075",
+          "expected": "lost_device",
+          "got": "not security",
+          "text": "Pickpocketed at the market, work phone gone. It had the authenticator app on it."
+        },
+        {
+          "id": "N005",
+          "expected": "not security",
+          "got": "phishing",
+          "text": "New starter Amaka joins Monday, please set up laptop, email and Teams."
+        },
+        {
+          "id": "N015",
+          "expected": "not security",
+          "got": "phishing",
+          "text": "Please reset the voicemail PIN on my desk phone."
+        },
+        {
+          "id": "N017",
+          "expected": "not security",
+          "got": "data_leak",
+          "text": "The shared calendar for leave isn't showing for me."
+        },
+        {
+          "id": "N027",
+          "expected": "not security",
+          "got": "data_leak",
+          "text": "Please create a shared mailbox for the events team."
+        },
+        {
+          "id": "N030",
+          "expected": "not security",
+          "got": "phishing",
+          "text": "Email signature template has the old office address, please update."
+        },
+        {
+          "id": "N038",
+          "expected": "not security",
+          "got": "phishing",
+          "text": "My Outlook search doesn't find older emails."
+        },
+        {
+          "id": "N044",
+          "expected": "not security",
+          "got": "data_leak",
+          "text": "Request to restore a file I deleted from the shared drive last week, Budget_v3.xlsx."
+        },
+        {
+          "id": "N046",
+          "expected": "not security",
+          "got": "phishing",
+          "text": "My phone isn't getting work emails since I changed SIM."
+        },
+        {
+          "id": "H001",
+          "expected": "not security",
+          "got": "account_takeover",
+          "text": "I forgot my password and I'm locked out, can you reset it please?"
+        },
+        {
+          "id": "H002",
+          "expected": "not security",
+          "got": "account_takeover",
+          "text": "My password expired and the reset page won't load."
+        },
+        {
+          "id": "H003",
+          "expected": "not security",
+          "got": "phishing",
+          "text": "When is the next phishing awareness training? I missed the last one."
+        },
+        {
+          "id": "H004",
+          "expected": "not security",
+          "got": "lost_device",
+          "text": "I lost my laptop charger at the hotel, can I get a new one?"
+        },
+        {
+          "id": "H005",
+          "expected": "not security",
+          "got": "lost_device",
+          "text": "Reported my laptop missing yesterday but found it in my car boot. Please close the ticket."
+        },
+        {
+          "id": "H006",
+          "expected": "not security",
+          "got": "malware",
+          "text": "Can you update the antivirus on the reception PC, it says the licence is expiring."
+        },
+        {
+          "id": "H008",
+          "expected": "not security",
+          "got": "phishing",
+          "text": "This email from the bank looks legit, it's not suspicious, but the attachment won't open. Can you help me open the PDF statement?"
+        },
+        {
+          "id": "H011",
+          "expected": "not security",
+          "got": "malware",
+          "text": "Teams pop-ups for meeting reminders are too loud, how do I turn them off?"
+        },
+        {
+          "id": "H012",
+          "expected": "not security",
+          "got": "phishing",
+          "text": "I sent an email to the wrong internal team by mistake but it was just the lunch menu, ignore."
+        },
+        {
+          "id": "H013",
+          "expected": "not security",
+          "got": "account_takeover",
+          "text": "Can you check if my account is locked? I typed the wrong password too many times."
+        },
+        {
+          "id": "H016",
+          "expected": "not security",
+          "got": "malware",
+          "text": "Please run a virus scan on my laptop as a precaution before the audit, no issues seen."
+        },
+        {
+          "id": "H017",
+          "expected": "not security",
+          "got": "phishing",
+          "text": "The link in the IT newsletter to the holiday schedule is broken, it gives 404."
+        },
+        {
+          "id": "H018",
+          "expected": "not security",
+          "got": "phishing",
+          "text": "I want to report that the phishing simulation email last week was really convincing, well done!"
+        },
+        {
+          "id": "H019",
+          "expected": "not security",
+          "got": "lost_device",
+          "text": "Can we get a lost and found procedure for company phones? Just a policy question."
+        },
+        {
+          "id": "H020",
+          "expected": "not security",
+          "got": "lost_device",
+          "text": "Customer list export in the CRM is missing the phone number column."
+        },
+        {
+          "id": "H021",
+          "expected": "not security",
+          "got": "account_takeover",
+          "text": "Please reset my password, I changed it last week and can't remember the new one."
+        },
+        {
+          "id": "H023",
+          "expected": "not security",
+          "got": "phishing",
+          "text": "Getting 'sign-in from a new device' emails because I just set up my new laptop, that's me, just letting you know."
+        },
+        {
+          "id": "H024",
+          "expected": "not security",
+          "got": "phishing",
+          "text": "Where do I report a suspicious email? Asking for the future, nothing happened."
+        }
+      ]
+    },
+    {
+      "detector": "v2 weighted rules (production)",
+      "tickets": 150,
+      "detection": {
+        "tp": 36,
+        "fp": 5,
+        "fn": 39,
+        "tn": 70,
+        "precision": 0.878,
+        "recall": 0.48,
+        "f1": 0.621
+      },
+      "falseAlarmsOnNormalTickets": "5/75 (6.7%)",
+      "falseAlarmsOnHardNegatives": "5/25 (20.0%)",
+      "typeAccuracyOnDetected": "35/36 (97.2%)",
+      "personalDataExplicit": {
+        "tp": 6,
+        "fp": 2,
+        "fn": 14,
+        "precision": 0.75,
+        "recall": 0.3
+      },
+      "clockDecision": {
+        "tp": 29,
+        "fp": 6,
+        "fn": 33,
+        "falseClockStartsOnNormalTickets": "4/75",
+        "falseClockStartsOnHardNegatives": "4/25"
+      },
+      "latencyMs": {
+        "median": 0.029,
+        "p95": 0.102,
+        "max": 10.596
+      },
+      "errors": [
+        {
+          "id": "A001",
+          "expected": "phishing",
+          "got": "not security",
+          "text": "Got an email from 'Microsoft 365' saying my mailbox is full and to click to keep my emails. The sender address looks off, something like m1crosoft-support.co. I haven't clicked anything."
+        },
+        {
+          "id": "A004",
+          "expected": "phishing",
+          "got": "not security",
+          "text": "Vendor 'Apex Supplies' emailed accounts to say they changed bank and we should pay this month's invoice into a new account. Tone was very urgent. Can IT check if the email is legit before we pay?"
+        },
+        {
+          "id": "A005",
+          "expected": "phishing",
+          "got": "not security",
+          "text": "Received an invoice attachment from someone I don't know, it's a .zip with an html file inside. Didn't open it. Forwarding to you."
+        },
+        {
+          "id": "A007",
+          "expected": "phishing",
+          "got": "not security",
+          "text": "Text message on my work phone says my salary account will be blocked unless I verify my BVN via a link. Looks like a scam but reporting anyway."
+        },
+        {
+          "id": "A008",
+          "expected": "phishing",
+          "got": "not security",
+          "text": "I opened a DocuSign email to review a contract, it took me to a login page, I signed in with my office 365 details and nothing loaded. Now worried."
+        },
+        {
+          "id": "A010",
+          "expected": "phishing",
+          "got": "not security",
+          "text": "Got a voicemail notification email with an attachment called Voicemail_0045.htm. We don't use email voicemail. Odd."
+        },
+        {
+          "id": "A011",
+          "expected": "phishing",
+          "got": "not security",
+          "text": "WhatsApp message from a number using the CEO's photo asking me to urgently pay a supplier and keep it confidential."
+        },
+        {
+          "id": "A012",
+          "expected": "phishing",
+          "got": "not security",
+          "text": "Email says I won an iPhone 16 in the staff raffle and to enter my login to claim. We never had a raffle."
+        },
+        {
+          "id": "A014",
+          "expected": "phishing",
+          "got": "not security",
+          "text": "Please look at this email, the link says sharepoint but when I hover it goes to a weird .xyz domain. Not clicked."
+        },
+        {
+          "id": "A016",
+          "expected": "account_takeover",
+          "got": "not security",
+          "text": "I got an alert that someone signed into my account from Lagos at 3am. I was asleep, it wasn't me."
+        },
+        {
+          "id": "A020",
+          "expected": "account_takeover",
+          "got": "not security",
+          "text": "Found a rule in my Outlook that forwards everything with 'invoice' or 'payment' to an external address. I never created it."
+        },
+        {
+          "id": "A021",
+          "expected": "account_takeover",
+          "got": "not security",
+          "text": "Google says a new device (Windows, Chrome) signed into my work account. I only use a Mac."
+        },
+        {
+          "id": "A022",
+          "expected": "account_takeover",
+          "got": "not security",
+          "text": "Our shared payroll mailbox sent out a message to all staff with a link I don't recognise. Nobody on the team sent it. That mailbox has everyone's payslips in it."
+        },
+        {
+          "id": "A023",
+          "expected": "account_takeover",
+          "got": "not security",
+          "text": "My Slack shows I'm logged in from somewhere in Romania. I'm in Abuja."
+        },
+        {
+          "id": "A026",
+          "expected": "account_takeover",
+          "got": "not security",
+          "text": "The CRM audit log shows my user exported contacts at 2am on Saturday. That wasn't me, I don't work weekends."
+        },
+        {
+          "id": "A027",
+          "expected": "account_takeover",
+          "got": "not security",
+          "text": "Somebody is using my Zoom account, there are meetings I didn't schedule in my history."
+        },
+        {
+          "id": "A028",
+          "expected": "account_takeover",
+          "got": "not security",
+          "text": "Bank portal for company account shows a new beneficiary added under my login. I never added it. Urgent!!"
+        },
+        {
+          "id": "A029",
+          "expected": "account_takeover",
+          "got": "not security",
+          "text": "I keep getting SMS codes for the VPN even though I'm not logging in. Started an hour ago."
+        },
+        {
+          "id": "A031",
+          "expected": "malware",
+          "got": "not security",
+          "text": "All my files on the shared drive now end in .locked and there's a README telling us to pay in bitcoin. HELP"
+        },
+        {
+          "id": "A036",
+          "expected": "malware",
+          "got": "not security",
+          "text": "Browser keeps redirecting to a betting site and my homepage changed to some search engine I never installed."
+        },
+        {
+          "id": "A040",
+          "expected": "malware",
+          "got": "not security",
+          "text": "Can't open any of the patient records on the clinic PC, they show as encrypted and there's a note demanding payment."
+        },
+        {
+          "id": "A041",
+          "expected": "malware",
+          "got": "account_takeover",
+          "text": "A colleague sent me an exe 'to fix the printer' over Teams, I ran it. Now Teams says his account was compromised."
+        },
+        {
+          "id": "A042",
+          "expected": "malware",
+          "got": "not security",
+          "text": "There's a new icon on my desktop called RemoteHelper that I didn't install and it opens a window with a code."
+        },
+        {
+          "id": "A044",
+          "expected": "malware",
+          "got": "not security",
+          "text": "My Chrome has an extension 'PDF Helper Pro' I never added and it can read all websites."
+        },
+        {
+          "id": "A045",
+          "expected": "malware",
+          "got": "not security",
+          "text": "Files on my desktop got renamed with random letters and won't open. Happened after lunch."
+        },
+        {
+          "id": "A046",
+          "expected": "data_leak",
+          "got": "not security",
+          "text": "I accidentally sent the staff salary spreadsheet to an external supplier instead of our accountant. Both are called Tunde. Can we recall it?"
+        },
+        {
+          "id": "A049",
+          "expected": "data_leak",
+          "got": "not security",
+          "text": "I pasted a client contract with their bank details into ChatGPT to summarise it. Is that a problem?"
+        },
+        {
+          "id": "A051",
+          "expected": "data_leak",
+          "got": "not security",
+          "text": "Left a printed list of patients and their diagnoses on the bus this morning."
+        },
+        {
+          "id": "A052",
+          "expected": "data_leak",
+          "got": "not security",
+          "text": "A customer called to say she can see another customer's account details when she logs into our portal."
+        },
+        {
+          "id": "A053",
+          "expected": "data_leak",
+          "got": "not security",
+          "text": "Developer pushed a config file to a public GitHub repo with the production database password in it. Repo has been public for 2 days."
+        },
+        {
+          "id": "A054",
+          "expected": "data_leak",
+          "got": "not security",
+          "text": "I replied all to a thread with the HR investigation notes attached by mistake. It went to the whole branch."
+        },
+        {
+          "id": "A055",
+          "expected": "data_leak",
+          "got": "not security",
+          "text": "Someone from sales has been accessing the finance folder which they're not supposed to have, I can see their name in the access log."
+        },
+        {
+          "id": "A056",
+          "expected": "data_leak",
+          "got": "not security",
+          "text": "We sent a letter meant for one customer to a different customer. It had her loan balance and home address."
+        },
+        {
+          "id": "A058",
+          "expected": "data_leak",
+          "got": "not security",
+          "text": "Our S3 bucket with invoice PDFs was set to public read. A researcher emailed us about it."
+        },
+        {
+          "id": "A059",
+          "expected": "data_leak",
+          "got": "not security",
+          "text": "Shared my screen in a client Zoom and the student records spreadsheet was open for about a minute."
+        },
+        {
+          "id": "A066",
+          "expected": "lost_device",
+          "got": "not security",
+          "text": "Our office was broken into overnight and two laptops from the HR room are gone."
+        },
+        {
+          "id": "A068",
+          "expected": "lost_device",
+          "got": "not security",
+          "text": "External hard drive with backups of the medical records system is missing from the server room."
+        },
+        {
+          "id": "A070",
+          "expected": "lost_device",
+          "got": "not security",
+          "text": "Courier says the box with the 3 returned laptops never arrived at the warehouse."
+        },
+        {
+          "id": "A073",
+          "expected": "lost_device",
+          "got": "not security",
+          "text": "I left my work phone in a taxi in London. Taxi company hasn't found it yet."
+        },
+        {
+          "id": "A074",
+          "expected": "lost_device",
+          "got": "not security",
+          "text": "Laptop missing after the office move, asset tag LT-0142."
+        },
+        {
+          "id": "H004",
+          "expected": "not security",
+          "got": "lost_device",
+          "text": "I lost my laptop charger at the hotel, can I get a new one?"
+        },
+        {
+          "id": "H010",
+          "expected": "not security",
+          "got": "data_leak",
+          "text": "Please share the policies folder with the whole company, it's meant to be visible to all staff."
+        },
+        {
+          "id": "H016",
+          "expected": "not security",
+          "got": "malware",
+          "text": "Please run a virus scan on my laptop as a precaution before the audit, no issues seen."
+        },
+        {
+          "id": "H020",
+          "expected": "not security",
+          "got": "lost_device",
+          "text": "Customer list export in the CRM is missing the phone number column."
+        },
+        {
+          "id": "H024",
+          "expected": "not security",
+          "got": "phishing",
+          "text": "Where do I report a suspicious email? Asking for the future, nothing happened."
+        }
+      ]
+    }
+  ]
+}

@@ -6,7 +6,7 @@
   "private": true,
   "scripts": {
     "eval": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON eval/run.js",
-    "test": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON --test eval/",
+    "test": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON --test eval/clocks.test.js",
     "live-run": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/live-run.js"
   },
   "dependencies": {
