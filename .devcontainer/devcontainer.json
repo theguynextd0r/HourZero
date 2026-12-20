@@ -1,0 +1,9 @@
+{
+  "name": "HourZero (Node 24 + Forge CLI)",
+  "image": "mcr.microsoft.com/devcontainers/javascript-node:24",
+  "postCreateCommand": "npm install -g @forge/cli@latest && npm install && forge settings set usage-analytics false",
+  "secrets": {
+    "FORGE_EMAIL": { "description": "The email address of your Atlassian account" },
+    "FORGE_API_TOKEN": { "description": "An Atlassian API token from id.atlassian.com/manage-profile/security/api-tokens" }
+  }
+}

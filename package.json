@@ -1,0 +1,15 @@
+{
+  "name": "hourzero",
+  "version": "1.0.0",
+  "description": "Forge app for Jira Service Management: spots security incidents hidden in help-desk tickets and starts candidate regulator clocks from hour zero.",
+  "license": "MIT",
+  "private": true,
+  "scripts": {
+    "eval": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON eval/run.js",
+    "test": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON --test eval/",
+    "live-run": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/live-run.js"
+  },
+  "dependencies": {
+    "@forge/api": "^8.6.1"
+  }
+}
