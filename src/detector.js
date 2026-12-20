@@ -219,7 +219,7 @@ export function detect(rawText) {
     for (const [re, weight, label] of SIGNALS[type]) {
       if (re.test(text)) {
         scores[type] += weight;
-        evidence[type].push(label);
+        if (!evidence[type].includes(label)) evidence[type].push(label);
       }
     }
   }
