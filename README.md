@@ -1,3 +1,5 @@
+<p align="center"><img src="docs/img/logo-128.png" width="96" alt="HourZero logo"></p>
+
 # HourZero
 
 **More than 1 in 3 personal-data breaches reported to the UK regulator (37% of 32,541 since 2019) missed the 72-hour legal deadline.**¹ Many breaches first reach a company as an ordinary help-desk ticket ("I clicked a link and typed my password") and sit in the queue as a normal IT issue while the legal clock runs.
@@ -15,7 +17,7 @@
 | Criterion | Where to see it |
 |---|---|
 | **Technological Implementation** | Forge `trigger` on `avi:jira:created:issue` → deterministic detector ([src/detector.js](src/detector.js)) → clocks ([src/clocks.js](src/clocks.js)) → JSM internal comment, labels, due date, issue property. `rovo:agent` with 4 actions, 3 of them also exposed via `rovo:mcp`. 13 unit tests for deadline arithmetic, plus a reproducible evaluation script. |
-| **Design** | Nothing new to learn: the result appears on the ticket by itself (screenshot below). Reporter guidance and the responder checklist are written in plain language. Try it in 90 seconds. |
+| **Design** | Nothing new to learn: the result appears on the ticket by itself ([screenshots](#screenshots)). Reporter guidance and the responder checklist are written in plain language. Try it in 90 seconds. |
 | **Potential Impact** | The 37% late-notification figure; works for IT support desks, security teams and privacy officers. Rule packs cover EU/UK GDPR, EU NIS2 and Nigeria (NDPA + National CERT), so it is not EU-only. |
 | **Innovation / Idea** | Existing tools start when someone has already declared an incident. HourZero works one step earlier, at intake. Deadlines are computed by code, never by AI, so ticket text cannot talk the system out of a deadline. |
 | **Presentation** | [Measured results](#measured-results), [what didn't work](#what-didnt-work), [limitations](#limitations--what-hourzero-does-not-do) and a [threat model](#threat-model). |
@@ -33,6 +35,20 @@
 5. Open **Rovo chat**, choose the **HourZero** agent and ask *"Which tickets have a regulator clock running?"* or *"Is this notifiable? 'I sent the payroll spreadsheet to the wrong supplier'"*.
 
 More sample tickets: [dataset/tickets-b-holdout.json](dataset/tickets-b-holdout.json).
+
+## Screenshots
+
+**A hidden incident, stamped automatically** (internal note with evidence, awareness time and candidate deadlines):
+
+![HourZero note on a Jira Service Management ticket](docs/img/hourzero-note.png)
+
+**A normal ticket stays quiet:**
+
+![Printer ticket with no HourZero note](docs/img/normal-ticket-quiet.png)
+
+| HourZero Rovo agent: running clocks | HourZero Rovo agent: is this notifiable? |
+|---|---|
+| ![Rovo agent listing running regulator clocks](docs/img/rovo-running-clocks.png) | ![Rovo agent assessing pasted text](docs/img/rovo-is-this-notifiable.png) |
 
 ## How it works
 
