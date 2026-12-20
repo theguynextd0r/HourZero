@@ -51,7 +51,7 @@ Every deadline is a candidate that a person confirms. HourZero is decision suppo
 - **Rovo agent + 4 actions** (`assess-ticket`, `assess-text`, `list-clocks`, `stamp-ticket`). Read actions run **as the user**, so people only see tickets they already have access to.
 - **`rovo:mcp`** exposes the three read-only tools.
 - **No external calls and no Forge LLM calls.** Forge reports the app as eligible for *Runs on Atlassian*.
-- Built solo with Claude (Anthropic's AI assistant) as a coding and research partner. Much of it was built on a phone through GitHub Codespaces during a power outage in Lagos.
+- Built solo with Claude (Anthropic's AI assistant) as a coding and research partner, using GitHub Codespaces for development.
 
 **Why it needs Forge, Rovo and JSM:** the incident arrives in the service desk, so only an app inside JSM can see it the second it's created, with no export or integration. Rovo puts the explanation where agents already work, and MCP makes the tested logic reusable by other AI agents.
 
@@ -72,7 +72,6 @@ I wrote two synthetic test sets after freezing the first rules, and kept the sec
 - **A regex bug hid ransomware**: `\b\.locked` never matches, so "files now end in .locked" scored zero.
 - **A "device was found" rule cancelled a real report** because the ticket said "hasn't found it *yet*".
 - **Rovo isn't included on free developer sites** (other Codegeist builders reported this), so I tested the agent on a Forge demo site, which includes Rovo.
-- **Power cuts**: I lost my laptop mid-build and finished on a Samsung phone.
 
 ### Accomplishments that we're proud of
 - An honest evaluation: a held-out set, a weak baseline reported next to the final version, and every remaining error listed.
