@@ -1,0 +1,525 @@
+{
+  "file": "dataset/tickets-b-holdout.json",
+  "node": "v22.23.5",
+  "results": [
+    {
+      "detector": "v1 keywords",
+      "tickets": 60,
+      "detection": {
+        "tp": 18,
+        "fp": 10,
+        "fn": 12,
+        "tn": 20,
+        "precision": 0.643,
+        "recall": 0.6,
+        "f1": 0.621
+      },
+      "falseAlarmsOnNormalTickets": "10/30 (33.3%)",
+      "falseAlarmsOnHardNegatives": "7/10 (70.0%)",
+      "typeAccuracyOnDetected": "10/18 (55.6%)",
+      "personalDataExplicit": {
+        "tp": 3,
+        "fp": 2,
+        "fn": 5,
+        "precision": 0.6,
+        "recall": 0.375
+      },
+      "clockDecision": {
+        "tp": 12,
+        "fp": 16,
+        "fn": 12,
+        "falseClockStartsOnNormalTickets": "10/30",
+        "falseClockStartsOnHardNegatives": "7/10"
+      },
+      "latencyMs": {
+        "median": 0.006,
+        "p95": 0.054,
+        "max": 1.045
+      },
+      "errors": [
+        {
+          "id": "B003",
+          "expected": "phishing",
+          "got": "not security",
+          "text": "Got a call from someone saying he's from our bank's fraud team and asked for the OTP sent to my phone to 'cancel a transaction'. I told him the code."
+        },
+        {
+          "id": "B004",
+          "expected": "phishing",
+          "got": "account_takeover",
+          "text": "Received a message on Teams from an external account named 'IT Helpdesk' asking me to install a support app. Blocked it."
+        },
+        {
+          "id": "B007",
+          "expected": "phishing",
+          "got": "account_takeover",
+          "text": "QR code poster appeared in the staff kitchen saying 'scan to get your new parking permit', it opens a login page."
+        },
+        {
+          "id": "B009",
+          "expected": "account_takeover",
+          "got": "phishing",
+          "text": "Outlook shows I've sent 300 emails in the last hour. I've been in a meeting the whole time!"
+        },
+        {
+          "id": "B012",
+          "expected": "account_takeover",
+          "got": "phishing",
+          "text": "Received 'your email address was changed' from our accounting software. I didn't change anything."
+        },
+        {
+          "id": "B013",
+          "expected": "account_takeover",
+          "got": "not security",
+          "text": "My Teams status is active and messages are being sent to clients while my laptop is off at home."
+        },
+        {
+          "id": "B015",
+          "expected": "malware",
+          "got": "account_takeover",
+          "text": "The whole accounts team can't open their Excel files, extensions changed to .crypt and there's a ransom note on every desktop."
+        },
+        {
+          "id": "B017",
+          "expected": "malware",
+          "got": "not security",
+          "text": "I installed a 'free VPN' app on my work laptop to watch football. Now the IT security tool is complaining."
+        },
+        {
+          "id": "B018",
+          "expected": "malware",
+          "got": "not security",
+          "text": "Our POS terminals at the store keep restarting and a strange program called 'update32' appeared on them."
+        },
+        {
+          "id": "B019",
+          "expected": "malware",
+          "got": "not security",
+          "text": "Got a pop up saying Flash Player needs updating, I clicked install. Now my desktop wallpaper changed and there's a note."
+        },
+        {
+          "id": "B020",
+          "expected": "malware",
+          "got": "not security",
+          "text": "EDR flagged 'credential dumping tool detected' on the file server this morning."
+        },
+        {
+          "id": "B021",
+          "expected": "data_leak",
+          "got": "not security",
+          "text": "I uploaded the customer complaints export to my personal Dropbox so I could work on it at the weekend."
+        },
+        {
+          "id": "B022",
+          "expected": "data_leak",
+          "got": "phishing",
+          "text": "We emailed a payslip to the wrong employee. It had someone else's salary and pension details."
+        },
+        {
+          "id": "B023",
+          "expected": "data_leak",
+          "got": "not security",
+          "text": "Found that our Trello board with client passport scans is set to public."
+        },
+        {
+          "id": "B024",
+          "expected": "data_leak",
+          "got": "not security",
+          "text": "A journalist contacted us saying they have a copy of our internal salary list."
+        },
+        {
+          "id": "B025",
+          "expected": "data_leak",
+          "got": "not security",
+          "text": "The website contact form submissions were being saved to a folder that anyone on the internet can browse."
+        },
+        {
+          "id": "B026",
+          "expected": "data_leak",
+          "got": "phishing",
+          "text": "I attached the wrong file to a quote email, it was the full price list with all our client names and their discounts."
+        },
+        {
+          "id": "B027",
+          "expected": "lost_device",
+          "got": "not security",
+          "text": "The laptop I use for client visits was taken from the back seat of my car while I was at the petrol station."
+        },
+        {
+          "id": "B028",
+          "expected": "lost_device",
+          "got": "not security",
+          "text": "I dropped my work phone somewhere in the stadium yesterday. Tried calling it, it's switched off."
+        },
+        {
+          "id": "B029",
+          "expected": "lost_device",
+          "got": "account_takeover",
+          "text": "Two tablets used by our field agents for customer registration are unaccounted for after the weekend."
+        },
+        {
+          "id": "BN02",
+          "expected": "not security",
+          "got": "lost_device",
+          "text": "The air conditioner remote in the server room is missing, can facilities get another?"
+        },
+        {
+          "id": "BN12",
+          "expected": "not security",
+          "got": "phishing",
+          "text": "Please set up email forwarding to my colleague Emeka while I'm on maternity leave, approved by my manager."
+        },
+        {
+          "id": "BN19",
+          "expected": "not security",
+          "got": "phishing",
+          "text": "How do I recover a draft email I accidentally deleted?"
+        },
+        {
+          "id": "BH01",
+          "expected": "not security",
+          "got": "account_takeover",
+          "text": "Locked out after too many attempts, I think caps lock was on. Please unlock."
+        },
+        {
+          "id": "BH02",
+          "expected": "not security",
+          "got": "lost_device",
+          "text": "Reporting that I lost my staff ID badge, need a new one for the door."
+        },
+        {
+          "id": "BH03",
+          "expected": "not security",
+          "got": "malware",
+          "text": "Antivirus scan is making my laptop slow every Monday morning, can we change the schedule?"
+        },
+        {
+          "id": "BH04",
+          "expected": "not security",
+          "got": "phishing",
+          "text": "I clicked the link in HR's email about the Christmas party RSVP and it says access denied."
+        },
+        {
+          "id": "BH06",
+          "expected": "not security",
+          "got": "phishing",
+          "text": "The 'report phishing' button is missing from my Outlook toolbar."
+        },
+        {
+          "id": "BH09",
+          "expected": "not security",
+          "got": "phishing",
+          "text": "Is it safe to use my personal phone for work email? Just asking before I set it up."
+        },
+        {
+          "id": "BH10",
+          "expected": "not security",
+          "got": "account_takeover",
+          "text": "The password manager extension stopped autofilling on Chrome."
+        }
+      ]
+    },
+    {
+      "detector": "v2 rules (frozen)",
+      "tickets": 60,
+      "detection": {
+        "tp": 6,
+        "fp": 3,
+        "fn": 24,
+        "tn": 27,
+        "precision": 0.667,
+        "recall": 0.2,
+        "f1": 0.308
+      },
+      "falseAlarmsOnNormalTickets": "3/30 (10.0%)",
+      "falseAlarmsOnHardNegatives": "3/10 (30.0%)",
+      "typeAccuracyOnDetected": "6/6 (100.0%)",
+      "personalDataExplicit": {
+        "tp": 1,
+        "fp": 1,
+        "fn": 7,
+        "precision": 0.5,
+        "recall": 0.125
+      },
+      "clockDecision": {
+        "tp": 5,
+        "fp": 1,
+        "fn": 19,
+        "falseClockStartsOnNormalTickets": "1/30",
+        "falseClockStartsOnHardNegatives": "1/10"
+      },
+      "latencyMs": {
+        "median": 0.031,
+        "p95": 0.725,
+        "max": 6.177
+      },
+      "errors": [
+        {
+          "id": "B001",
+          "expected": "phishing",
+          "got": "not security",
+          "text": "Hello IT, an email titled 'Final notice: unpaid invoice 4471' came in from a company we don't deal with. There's a button saying View Invoice. I didn't press it."
+        },
+        {
+          "id": "B002",
+          "expected": "phishing",
+          "got": "not security",
+          "text": "pls check, I put my email and password on a page that said 'Office session expired' after opening a link from a client. was it real?"
+        },
+        {
+          "id": "B003",
+          "expected": "phishing",
+          "got": "not security",
+          "text": "Got a call from someone saying he's from our bank's fraud team and asked for the OTP sent to my phone to 'cancel a transaction'. I told him the code."
+        },
+        {
+          "id": "B004",
+          "expected": "phishing",
+          "got": "not security",
+          "text": "Received a message on Teams from an external account named 'IT Helpdesk' asking me to install a support app. Blocked it."
+        },
+        {
+          "id": "B006",
+          "expected": "phishing",
+          "got": "not security",
+          "text": "Our director's assistant got an email from a lookalike domain asking to change where the director's salary is paid."
+        },
+        {
+          "id": "B007",
+          "expected": "phishing",
+          "got": "not security",
+          "text": "QR code poster appeared in the staff kitchen saying 'scan to get your new parking permit', it opens a login page."
+        },
+        {
+          "id": "B008",
+          "expected": "phishing",
+          "got": "not security",
+          "text": "I received an SMS saying my company email will be deactivated today and to confirm my details at a link. Ignored but reporting."
+        },
+        {
+          "id": "B009",
+          "expected": "account_takeover",
+          "got": "not security",
+          "text": "Outlook shows I've sent 300 emails in the last hour. I've been in a meeting the whole time!"
+        },
+        {
+          "id": "B011",
+          "expected": "account_takeover",
+          "got": "not security",
+          "text": "My Microsoft account security page lists sign-ins from Nigeria and Ukraine in the same hour."
+        },
+        {
+          "id": "B012",
+          "expected": "account_takeover",
+          "got": "not security",
+          "text": "Received 'your email address was changed' from our accounting software. I didn't change anything."
+        },
+        {
+          "id": "B013",
+          "expected": "account_takeover",
+          "got": "not security",
+          "text": "My Teams status is active and messages are being sent to clients while my laptop is off at home."
+        },
+        {
+          "id": "B014",
+          "expected": "account_takeover",
+          "got": "not security",
+          "text": "The admin account for our website had its password changed overnight, none of us did it, and the homepage now shows a crypto ad."
+        },
+        {
+          "id": "B016",
+          "expected": "malware",
+          "got": "not security",
+          "text": "My antivirus has been turned off and I can't turn it back on. Also a cmd window flashes at startup."
+        },
+        {
+          "id": "B017",
+          "expected": "malware",
+          "got": "not security",
+          "text": "I installed a 'free VPN' app on my work laptop to watch football. Now the IT security tool is complaining."
+        },
+        {
+          "id": "B018",
+          "expected": "malware",
+          "got": "not security",
+          "text": "Our POS terminals at the store keep restarting and a strange program called 'update32' appeared on them."
+        },
+        {
+          "id": "B019",
+          "expected": "malware",
+          "got": "not security",
+          "text": "Got a pop up saying Flash Player needs updating, I clicked install. Now my desktop wallpaper changed and there's a note."
+        },
+        {
+          "id": "B020",
+          "expected": "malware",
+          "got": "not security",
+          "text": "EDR flagged 'credential dumping tool detected' on the file server this morning."
+        },
+        {
+          "id": "B022",
+          "expected": "data_leak",
+          "got": "not security",
+          "text": "We emailed a payslip to the wrong employee. It had someone else's salary and pension details."
+        },
+        {
+          "id": "B023",
+          "expected": "data_leak",
+          "got": "not security",
+          "text": "Found that our Trello board with client passport scans is set to public."
+        },
+        {
+          "id": "B024",
+          "expected": "data_leak",
+          "got": "not security",
+          "text": "A journalist contacted us saying they have a copy of our internal salary list."
+        },
+        {
+          "id": "B025",
+          "expected": "data_leak",
+          "got": "not security",
+          "text": "The website contact form submissions were being saved to a folder that anyone on the internet can browse."
+        },
+        {
+          "id": "B026",
+          "expected": "data_leak",
+          "got": "not security",
+          "text": "I attached the wrong file to a quote email, it was the full price list with all our client names and their discounts."
+        },
+        {
+          "id": "B028",
+          "expected": "lost_device",
+          "got": "not security",
+          "text": "I dropped my work phone somewhere in the stadium yesterday. Tried calling it, it's switched off."
+        },
+        {
+          "id": "B029",
+          "expected": "lost_device",
+          "got": "not security",
+          "text": "Two tablets used by our field agents for customer registration are unaccounted for after the weekend."
+        },
+        {
+          "id": "BH04",
+          "expected": "not security",
+          "got": "phishing",
+          "text": "I clicked the link in HR's email about the Christmas party RSVP and it says access denied."
+        },
+        {
+          "id": "BH06",
+          "expected": "not security",
+          "got": "phishing",
+          "text": "The 'report phishing' button is missing from my Outlook toolbar."
+        },
+        {
+          "id": "BH08",
+          "expected": "not security",
+          "got": "lost_device",
+          "text": "I left my laptop at home today, can I borrow a loaner for the day?"
+        }
+      ]
+    },
+    {
+      "detector": "v3 rules (production)",
+      "tickets": 60,
+      "detection": {
+        "tp": 22,
+        "fp": 3,
+        "fn": 8,
+        "tn": 27,
+        "precision": 0.88,
+        "recall": 0.733,
+        "f1": 0.8
+      },
+      "falseAlarmsOnNormalTickets": "3/30 (10.0%)",
+      "falseAlarmsOnHardNegatives": "2/10 (20.0%)",
+      "typeAccuracyOnDetected": "22/22 (100.0%)",
+      "personalDataExplicit": {
+        "tp": 5,
+        "fp": 1,
+        "fn": 3,
+        "precision": 0.833,
+        "recall": 0.625
+      },
+      "clockDecision": {
+        "tp": 18,
+        "fp": 1,
+        "fn": 6,
+        "falseClockStartsOnNormalTickets": "1/30",
+        "falseClockStartsOnHardNegatives": "0/10"
+      },
+      "latencyMs": {
+        "median": 0.059,
+        "p95": 0.223,
+        "max": 7.933
+      },
+      "errors": [
+        {
+          "id": "B001",
+          "expected": "phishing",
+          "got": "not security",
+          "text": "Hello IT, an email titled 'Final notice: unpaid invoice 4471' came in from a company we don't deal with. There's a button saying View Invoice. I didn't press it."
+        },
+        {
+          "id": "B002",
+          "expected": "phishing",
+          "got": "not security",
+          "text": "pls check, I put my email and password on a page that said 'Office session expired' after opening a link from a client. was it real?"
+        },
+        {
+          "id": "B003",
+          "expected": "phishing",
+          "got": "not security",
+          "text": "Got a call from someone saying he's from our bank's fraud team and asked for the OTP sent to my phone to 'cancel a transaction'. I told him the code."
+        },
+        {
+          "id": "B006",
+          "expected": "phishing",
+          "got": "not security",
+          "text": "Our director's assistant got an email from a lookalike domain asking to change where the director's salary is paid."
+        },
+        {
+          "id": "B011",
+          "expected": "account_takeover",
+          "got": "not security",
+          "text": "My Microsoft account security page lists sign-ins from Nigeria and Ukraine in the same hour."
+        },
+        {
+          "id": "B018",
+          "expected": "malware",
+          "got": "not security",
+          "text": "Our POS terminals at the store keep restarting and a strange program called 'update32' appeared on them."
+        },
+        {
+          "id": "B019",
+          "expected": "malware",
+          "got": "not security",
+          "text": "Got a pop up saying Flash Player needs updating, I clicked install. Now my desktop wallpaper changed and there's a note."
+        },
+        {
+          "id": "B029",
+          "expected": "lost_device",
+          "got": "not security",
+          "text": "Two tablets used by our field agents for customer registration are unaccounted for after the weekend."
+        },
+        {
+          "id": "BN19",
+          "expected": "not security",
+          "got": "data_leak",
+          "text": "How do I recover a draft email I accidentally deleted?"
+        },
+        {
+          "id": "BH04",
+          "expected": "not security",
+          "got": "phishing",
+          "text": "I clicked the link in HR's email about the Christmas party RSVP and it says access denied."
+        },
+        {
+          "id": "BH06",
+          "expected": "not security",
+          "got": "phishing",
+          "text": "The 'report phishing' button is missing from my Outlook toolbar."
+        }
+      ]
+    }
+  ]
+}

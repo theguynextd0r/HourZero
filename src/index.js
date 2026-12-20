@@ -99,7 +99,7 @@ function summarize(a, key) {
     clocks: a.clocks,
     reporterGuidance: a.playbook?.reporter || [],
     responderChecklist: a.playbook?.responder || [],
-    method: 'Deterministic rules v2 (no AI). Every deadline is a candidate that a person must confirm.',
+    method: 'Deterministic rules v3 (no AI). Every deadline is a candidate that a person must confirm.',
   };
 }
 

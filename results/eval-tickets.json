@@ -3,7 +3,7 @@
   "node": "v22.23.5",
   "results": [
     {
-      "detector": "v1 keyword baseline",
+      "detector": "v1 keywords",
       "tickets": 150,
       "detection": {
         "tp": 42,
@@ -32,9 +32,9 @@
         "falseClockStartsOnHardNegatives": "18/25"
       },
       "latencyMs": {
-        "median": 0.006,
-        "p95": 0.036,
-        "max": 1.102
+        "median": 0.004,
+        "p95": 0.015,
+        "max": 0.88
       },
       "errors": [
         {
@@ -496,7 +496,7 @@
       ]
     },
     {
-      "detector": "v2 weighted rules (production)",
+      "detector": "v2 rules (frozen)",
       "tickets": 150,
       "detection": {
         "tp": 36,
@@ -525,9 +525,9 @@
         "falseClockStartsOnHardNegatives": "4/25"
       },
       "latencyMs": {
-        "median": 0.029,
-        "p95": 0.102,
-        "max": 10.596
+        "median": 0.041,
+        "p95": 0.119,
+        "max": 6.388
       },
       "errors": [
         {
@@ -799,6 +799,91 @@
           "expected": "not security",
           "got": "phishing",
           "text": "Where do I report a suspicious email? Asking for the future, nothing happened."
+        }
+      ]
+    },
+    {
+      "detector": "v3 rules (production)",
+      "tickets": 150,
+      "detection": {
+        "tp": 69,
+        "fp": 0,
+        "fn": 6,
+        "tn": 75,
+        "precision": 1,
+        "recall": 0.92,
+        "f1": 0.958
+      },
+      "falseAlarmsOnNormalTickets": "0/75 (0.0%)",
+      "falseAlarmsOnHardNegatives": "0/25 (0.0%)",
+      "typeAccuracyOnDetected": "67/69 (97.1%)",
+      "personalDataExplicit": {
+        "tp": 12,
+        "fp": 1,
+        "fn": 8,
+        "precision": 0.923,
+        "recall": 0.6
+      },
+      "clockDecision": {
+        "tp": 58,
+        "fp": 3,
+        "fn": 4,
+        "falseClockStartsOnNormalTickets": "0/75",
+        "falseClockStartsOnHardNegatives": "0/25"
+      },
+      "latencyMs": {
+        "median": 0.056,
+        "p95": 0.117,
+        "max": 9.416
+      },
+      "errors": [
+        {
+          "id": "A001",
+          "expected": "phishing",
+          "got": "not security",
+          "text": "Got an email from 'Microsoft 365' saying my mailbox is full and to click to keep my emails. The sender address looks off, something like m1crosoft-support.co. I haven't clicked anything."
+        },
+        {
+          "id": "A004",
+          "expected": "phishing",
+          "got": "not security",
+          "text": "Vendor 'Apex Supplies' emailed accounts to say they changed bank and we should pay this month's invoice into a new account. Tone was very urgent. Can IT check if the email is legit before we pay?"
+        },
+        {
+          "id": "A008",
+          "expected": "phishing",
+          "got": "not security",
+          "text": "I opened a DocuSign email to review a contract, it took me to a login page, I signed in with my office 365 details and nothing loaded. Now worried."
+        },
+        {
+          "id": "A012",
+          "expected": "phishing",
+          "got": "not security",
+          "text": "Email says I won an iPhone 16 in the staff raffle and to enter my login to claim. We never had a raffle."
+        },
+        {
+          "id": "A028",
+          "expected": "account_takeover",
+          "got": "malware",
+          "text": "Bank portal for company account shows a new beneficiary added under my login. I never added it. Urgent!!"
+        },
+        {
+          "id": "A033",
+          "expected": "malware",
+          "got": "not security",
+          "text": "I found a USB stick in the car park with 'Salaries 2026' on it and plugged it in to see whose it was. Nothing happened but now I'm thinking I shouldn't have."
+        },
+        {
+          "id": "A041",
+          "expected": "malware",
+          "got": "account_takeover",
+          "text": "A colleague sent me an exe 'to fix the printer' over Teams, I ran it. Now Teams says his account was compromised."
+        },
+        {
+          "id": "A068",
+          "expected": "lost_device",
+          "got": "not security",
+          "text": "External hard drive with backups of the medical records system is missing from the server room."
         }
       ]
     }

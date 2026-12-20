@@ -5,6 +5,7 @@ import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 import { basename } from 'node:path';
 import { performance } from 'node:perf_hooks';
 import { detect, detectV1 } from '../src/detector.js';
+import { detect as detectV2 } from './detector-v2-frozen.js';
 import { isBreachLike } from '../src/clocks.js';
 
 const file = process.argv[2] || 'dataset/tickets.json';
@@ -86,27 +87,33 @@ function evaluate(name, fn) {
   };
 }
 
-const results = [evaluate('v1 keyword baseline', detectV1), evaluate('v2 weighted rules (production)', detect)];
+const results = [
+  evaluate('v1 keywords', detectV1),
+  evaluate('v2 rules (frozen)', detectV2),
+  evaluate('v3 rules (production)', detect),
+];
+const P = results.length - 1;
 
+const metric = (label, get) => [label, ...results.map(get)];
 const rows = [
-  ['Metric', results[0].detector, results[1].detector],
-  ['Detection precision', results[0].detection.precision, results[1].detection.precision],
-  ['Detection recall', results[0].detection.recall, results[1].detection.recall],
-  ['Detection F1', results[0].detection.f1, results[1].detection.f1],
-  ['False alarms, normal tickets', results[0].falseAlarmsOnNormalTickets, results[1].falseAlarmsOnNormalTickets],
-  ['False alarms, hard negatives', results[0].falseAlarmsOnHardNegatives, results[1].falseAlarmsOnHardNegatives],
-  ['Type accuracy (detected)', results[0].typeAccuracyOnDetected, results[1].typeAccuracyOnDetected],
-  ['Personal data precision', results[0].personalDataExplicit.precision, results[1].personalDataExplicit.precision],
-  ['Personal data recall', results[0].personalDataExplicit.recall, results[1].personalDataExplicit.recall],
-  ['False clock starts, normal', results[0].clockDecision.falseClockStartsOnNormalTickets, results[1].clockDecision.falseClockStartsOnNormalTickets],
-  ['Missed clocks (fn)', results[0].clockDecision.fn, results[1].clockDecision.fn],
-  ['Median ms / ticket', results[0].latencyMs.median, results[1].latencyMs.median],
+  ['Metric', ...results.map((r) => r.detector)],
+  metric('Detection precision', (r) => r.detection.precision),
+  metric('Detection recall', (r) => r.detection.recall),
+  metric('Detection F1', (r) => r.detection.f1),
+  metric('False alarms, normal tickets', (r) => r.falseAlarmsOnNormalTickets),
+  metric('False alarms, hard negatives', (r) => r.falseAlarmsOnHardNegatives),
+  metric('Type accuracy (detected)', (r) => r.typeAccuracyOnDetected),
+  metric('Personal data precision', (r) => r.personalDataExplicit.precision),
+  metric('Personal data recall', (r) => r.personalDataExplicit.recall),
+  metric('False clock starts, normal', (r) => r.clockDecision.falseClockStartsOnNormalTickets),
+  metric('Clock decision tp / fp / fn', (r) => `${r.clockDecision.tp} / ${r.clockDecision.fp} / ${r.clockDecision.fn}`),
+  metric('Median ms / ticket', (r) => r.latencyMs.median),
 ];
 console.log(`\nHourZero evaluation on ${file} (${tickets.length} tickets)\n`);
 const w = rows[0].map((_, i) => Math.max(...rows.map((r) => String(r[i]).length)));
 for (const r of rows) console.log(r.map((c, i) => String(c).padEnd(w[i])).join(' | '));
-console.log(`\nv2 errors (${results[1].errors.length}):`);
-for (const e of results[1].errors) console.log(`  ${e.id}: expected ${e.expected}, got ${e.got} :: ${e.text.slice(0, 90)}`);
+console.log(`\n${results[P].detector} errors (${results[P].errors.length}):`);
+for (const e of results[P].errors) console.log(`  ${e.id}: expected ${e.expected}, got ${e.got} :: ${e.text.slice(0, 90)}`);
 
 mkdirSync('results', { recursive: true });
 const out = `results/eval-${basename(file, '.json')}.json`;
