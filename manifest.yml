@@ -134,6 +134,16 @@ permissions:
     - write:jira-work
 
 app:
+  rovo:
+    tag: hourzero
+    description: Spots security incidents in help-desk tickets and lists candidate regulator deadlines
+    keywords:
+      - security
+      - breach
+      - incident
+      - gdpr
+      - nis2
+      - triage
   runtime:
     name: nodejs24.x
   id: ari:cloud:ecosystem::app/2842c393-9268-4dd7-89fa-bcdb22ff3f93

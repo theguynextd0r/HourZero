@@ -84,6 +84,15 @@ async function writeAssessment(key, a) {
       results.fields = 'labels only';
     } catch (e) { results.fields = String(e.message); }
   }
+  // Raise Jira priority for high / critical incidents (never lowers it). Separate call so a
+  // project without these priority names doesn't block the other updates.
+  const priority = a.severity === 'critical' ? 'Highest' : a.severity === 'high' ? 'High' : null;
+  if (priority) {
+    try {
+      await jira(false, route`/rest/api/3/issue/${key}`, { method: 'PUT', body: JSON.stringify({ fields: { priority: { name: priority } } }) });
+      results.priority = priority;
+    } catch (e) { results.priority = String(e.message); }
+  }
   return results;
 }
 
