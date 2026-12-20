@@ -107,7 +107,15 @@ The drop from set A (recall 0.92) to set B (recall 0.73) shows the rules partly 
 
 **Deadline arithmetic:** 13/13 unit tests pass, with hand-calculated answers covering weekends, time-zone offsets, NIS2's three stages and month-end edge cases ([eval/clocks.test.js](eval/clocks.test.js)).
 
-**Live run on a real Jira site:** `SITE=… PROJECT=… COUNT=20 npm run live-run` creates tickets and measures time from creation to stamp. *Results: TODO (results/live-run.json).*
+**Live run on a real Jira site** (`hourzero-dev.atlassian.net`, 20 Dec 2026, [results/live-run.json](results/live-run.json)): `SITE=… PROJECT=… COUNT=20 npm run live-run` created 20 tickets from set B (10 security, 10 normal) through the Jira REST API and waited for HourZero.
+
+| Live result | Value |
+|---|---|
+| Security tickets stamped | 6/10 (the same 4 phishing tickets missed offline: B001, B002, B003, B006) |
+| Normal tickets stamped | 0/10 |
+| Time from ticket created to HourZero stamp | median 1.0 s, max 1.2 s |
+
+The live app gives the same decisions as the offline evaluation. Timing compares the script's clock with the time Forge recorded, so treat it as approximate; Forge documents that trigger events *can* take up to 3 minutes.
 
 ## What didn't work
 
